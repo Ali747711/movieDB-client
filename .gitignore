@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# heroui-agents-md
+.heroui-docs/
+.agents
+.claude
+.mcp.json
+AGENTS.md
+CLAUDE.md
+skills-lock.json

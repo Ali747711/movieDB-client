@@ -1,73 +1,101 @@
-# React + TypeScript + Vite
+# MovieDB
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack movie browsing and review app. The frontend is built with React 19 + TypeScript + Vite and connects to a Java Spring Boot backend.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse movies in a responsive poster grid
+- Search movies by title (partial, case-insensitive) via `⌘K` command palette
+- Filter by genre with one-click chip filters
+- Movie detail pages with trailers, backdrops, and reviews
+- Submit reviews
+- Light / Dark mode toggle
+- Keyboard shortcut: `⌘K` (or `Ctrl+K`) to open the search modal
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Frontend**
+- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
+- [Vite](https://vitejs.dev) — dev server & bundler
+- [React Router v7](https://reactrouter.com) — client-side routing
+- [HeroUI v3](https://heroui.com) — UI component library (Tailwind CSS v4 + React Aria)
+- [Tailwind CSS v4](https://tailwindcss.com) — utility-first styling
+- [Axios](https://axios-http.com) — HTTP client
+- [react-hot-toast](https://react-hot-toast.com) — toast notifications
 
-## Expanding the ESLint configuration
+**Backend** — separate repo (Java Spring Boot)
+- REST API at `http://localhost:8080/api/v1`
+- MongoDB
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js 18+
+- Java Spring Boot backend running on port `8080`
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Install & Run
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+App runs at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Available Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev       # Start dev server with HMR
+npm run build     # Type-check + production build
+npm run lint      # ESLint
+npm run preview   # Preview production build
+```
+
+## Project Structure
+
+```
+src/
+├── components/       # Shared UI components
+│   ├── ui/           # shadcn/ui base components
+│   ├── Navbar.tsx
+│   ├── MovieCard.tsx
+│   ├── MovieDetailModal.tsx
+│   ├── SearchModal.tsx   # ⌘K command palette
+│   └── Toast.tsx
+├── context/          # Theme provider
+├── hooks/            # Custom hooks (useDebounce)
+├── lib/
+│   ├── api/          # API layer (axios calls)
+│   ├── types/        # TypeScript interfaces
+│   ├── axios.ts      # Axios instance (baseURL → backend)
+│   └── utils.ts      # cn() utility
+└── pages/            # Route-level components
+    ├── Home.tsx
+    └── MovieDetail.tsx
+```
+
+## API
+
+The frontend talks to a Spring Boot backend. All requests go through the pre-configured axios instance in `src/lib/axios.ts`.
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/movies` | List all movies |
+| `GET` | `/movies?title=&genre=` | Search & filter movies |
+| `GET` | `/movies/:imdbId` | Get a single movie |
+| `POST` | `/reviews` | Submit a review |
+
+## Search & Filter
+
+Open the command palette with `⌘K` (Mac) or `Ctrl+K` (Windows/Linux).
+
+- **Title search** — partial, case-insensitive match powered by the backend
+- **Genre filter** — chips are derived dynamically from the movie list
+- Both filters can be combined
+
+## Adding shadcn Components
+
+```bash
+npx shadcn@latest add <component>
 ```
