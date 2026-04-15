@@ -2,6 +2,8 @@
 
 A full-stack movie browsing and review app. The frontend is built with React 19 + TypeScript + Vite and connects to a Java Spring Boot backend.
 
+![MovieDB Preview](docs/preview.png)
+
 ## Features
 
 - Browse movies in a responsive poster grid
